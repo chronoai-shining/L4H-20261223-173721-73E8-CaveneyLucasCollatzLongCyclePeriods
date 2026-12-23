@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-173721-73E8-CaveneyLucasCollatzLongCyclePeriods",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "08be45f9625c4a8aca1309c27ce6c10084049ef694380bd1b162ffef67d20231",
+      "source": {
+        "revision": "a99a54f451ca7c48684aa35eb719203fba7bdc08",
+        "path": "README.md",
+        "sha256": "5c03dc4f101dff5f789b4feacdc1dba206c9e5de03195bd3e7d443c2be3d9820",
+        "authors": [
+          "Geoffrey Caveney"
+        ],
+        "locator": "OEIS A399721 revision six, line six, named periodic orbits A399307 and A399308",
+        "prior_credit": "Geoffrey Caveney names both cycles in OEIS A399721 and gives the periods and full orbit tables in A399307 and A399308. The greedy convention is Casey Mongoven’s A130310."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $L_0=2$, $L_1=1$ and $L_{i+2}=L_{i+1}+L_i$. Write a positive integer $n$ as a sum of Lucas numbers by repeatedly subtracting the largest Lucas number at most the remainder. Its word $w(n)$ has a one in each chosen position $i$, counted from zero at the right, and zeros elsewhere, with no leading zeros. Thus $w(1)=10$ and $w(2)=1$.\n\nIf $w(n)$ ends in zero and deleting that last zero gives the greedy word $w(m)$ of a positive integer $m$, put $F(n)=m$. In every other case put $F(n)=2n$.\n\nLet $F^j$ denote $j$ iterations of $F$, with $F^0(x)=x$. Verify the exact periods of the two long cycles.\n\nThe least positive $j$ with $F^j(23)=23$ is $132$.\n\nThe least positive $j$ with $F^j(70)=70$ is $122$.",
+          "title": "First returns of 23 and 70 under the Lucas–Collatz map",
+          "value": "The two exact return times certify that both destinations belong to the named cycles. The questions about reaching either cycle from other inputs remain separate."
+        },
+        "zh": {
+          "statement": "令 $L_0=2$，$L_1=1$，$L_{i+2}=L_{i+1}+L_i$。对正整数 $n$，每次从余数中减去不超过它的最大卢卡斯数，直到余数为零。最右边是第零位，往左依次为第一位、第二位等，选到 $L_i$ 就在第 $i$ 位写一，其余位写零，省略前导零。记所得数码串为 $w(n)$。例如 $w(1)=10$，$w(2)=1$。\n\n若 $w(n)$ 以零结尾，且删去末尾一个零后恰好得到某个正整数 $m$ 的贪心表示 $w(m)$，令 $F(n)=m$。其余情形令 $F(n)=2n$。\n\n记 $F^j$ 为 $F$ 的 $j$ 次迭代，约定 $F^0(x)=x$。核实以下两条长循环的最小正周期。\n\n使 $F^j(23)=23$ 的最小正整数 $j$ 是 $132$。\n\n使 $F^j(70)=70$ 的最小正整数 $j$ 是 $122$。",
+          "title": "卢卡斯–科拉兹映射下二十三和七十的首次返回时间",
+          "value": "两次首次返回确定了两个指定起点所在循环的周期。从其他数出发能否到达这些循环，另有两道猜想。"
+        }
+      }
+    }
+  }
 }
