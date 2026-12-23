@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "minimal Lucas representation",
+      "id": "weights",
+      "lean_fragment": "(fun v : ℕ × ℕ => (v.2, v.1 + v.2))^[i] (2, 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "minimal Lucas representation (A130310)",
+      "id": "greedy",
+      "lean_fragment": "Nat.findGreatest (fun j => caveneyLucas j ≤ x) x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A130310(n)",
+      "id": "small",
+      "lean_fragment": "| _ + 1, 2 => [0]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "removing the final 0",
+      "id": "zero",
+      "lean_fragment": "if 0 ∈ digits then none",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "removing the final 0 of A130310(n)",
+      "id": "shift",
+      "lean_fragment": "digits.map (fun j => j - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lucas-even (A399305)",
+      "id": "valid",
+      "lean_fragment": "if caveneyDigits y = moved then some y else none",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lucas-odd (A399306), then a(n)=2*n",
+      "id": "double",
+      "lean_fragment": "(caveneyShift x).getD (2 * x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under repeated iteration",
+      "id": "iterate",
+      "lean_fragment": "caveneyStep^[p] x = x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "long cycle",
+      "id": "positive",
+      "lean_fragment": "0 < p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cycle",
+      "id": "first",
+      "lean_fragment": "∀ j : ℕ, 0 < j → j < p → caveneyStep^[j] x ≠ x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "long cycle of 23 (A399307)",
+      "id": "twentythree",
+      "lean_fragment": "caveneyFirstReturn 23 132",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "long cycle of 70 (A399308)",
+      "id": "seventy",
+      "lean_fragment": "caveneyFirstReturn 70 122",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a99a54f451ca7c48684aa35eb719203fba7bdc08",
+  "reading": {
+    "en": {
+      "contribution": "The two exact return times certify that both destinations belong to the named cycles. The questions about reaching either cycle from other inputs remain separate.",
+      "credit": "Geoffrey Caveney names both cycles in OEIS A399721 and gives the periods and full orbit tables in A399307 and A399308. The greedy convention is Casey Mongoven’s A130310.",
+      "motivation": "At which positive step does each starting value first reappear?",
+      "statement": "Let $L_0=2$, $L_1=1$ and $L_{i+2}=L_{i+1}+L_i$. Write a positive integer $n$ as a sum of Lucas numbers by repeatedly subtracting the largest Lucas number at most the remainder. Its word $w(n)$ has a one in each chosen position $i$, counted from zero at the right, and zeros elsewhere, with no leading zeros. Thus $w(1)=10$ and $w(2)=1$.\n\nIf $w(n)$ ends in zero and deleting that last zero gives the greedy word $w(m)$ of a positive integer $m$, put $F(n)=m$. In every other case put $F(n)=2n$.\n\nLet $F^j$ denote $j$ iterations of $F$, with $F^0(x)=x$. Verify the exact periods of the two long cycles.\n\nThe least positive $j$ with $F^j(23)=23$ is $132$.\n\nThe least positive $j$ with $F^j(70)=70$ is $122$.",
+      "title": "First returns of 23 and 70 under the Lucas–Collatz map"
+    },
+    "zh": {
+      "contribution": "两次首次返回确定了两个指定起点所在循环的周期。从其他数出发能否到达这些循环，另有两道猜想。",
+      "credit": "Geoffrey Caveney 在 OEIS A399721 中提到这两条循环，在 A399307 和 A399308 中给出周期与完整轨道表。贪心表示沿用 Casey Mongoven 的 A130310。",
+      "motivation": "两个起点各要经过多少步才第一次回到原处？",
+      "statement": "令 $L_0=2$，$L_1=1$，$L_{i+2}=L_{i+1}+L_i$。对正整数 $n$，每次从余数中减去不超过它的最大卢卡斯数，直到余数为零。最右边是第零位，往左依次为第一位、第二位等，选到 $L_i$ 就在第 $i$ 位写一，其余位写零，省略前导零。记所得数码串为 $w(n)$。例如 $w(1)=10$，$w(2)=1$。\n\n若 $w(n)$ 以零结尾，且删去末尾一个零后恰好得到某个正整数 $m$ 的贪心表示 $w(m)$，令 $F(n)=m$。其余情形令 $F(n)=2n$。\n\n记 $F^j$ 为 $F$ 的 $j$ 次迭代，约定 $F^0(x)=x$。核实以下两条长循环的最小正周期。\n\n使 $F^j(23)=23$ 的最小正整数 $j$ 是 $132$。\n\n使 $F^j(70)=70$ 的最小正整数 $j$ 是 $122$。",
+      "title": "卢卡斯–科拉兹映射下二十三和七十的首次返回时间"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-173721-73E8-CaveneyLucasCollatzLongCyclePeriods",
+  "review_scope": {
+    "boundary_cases": "The two inputs are fixed. The step count must be positive. The final equality and every strict intermediate inequality are required in each case.",
+    "correspondence": {
+      "conclusion": "The least positive return times are 132 for 23 and 122 for 70.",
+      "correspondence": "The positive weights increase from index two onward. Remainders one and two are handled directly. For a remainder x of at least three no index larger than x can qualify, since the Lucas weight at index j is at least j for positive j by the recurrence. At most n positive subtractions are needed. Occupied indices are stored from largest to smallest. Index zero forbids deletion. Otherwise the shifted list is compared with the greedy indices of its value. The first return predicate requires equality after the specified number of steps and excludes every earlier positive step. The two predicates are required together.",
+      "definitions": "The word uses Lucas weights. A final zero may be removed only when the shortened word is itself the greedy representation of its value.",
+      "hypotheses": "Use the specified map at the two given positive starting values.",
+      "reviewer": "site-review-PSYpEmfYouUY-9EI9MSz3oVqTVUINJ8aAr716v3-U2I",
+      "scope": "The two inputs are fixed. The step count must be positive. The final equality and every strict intermediate inequality are required in each case.",
+      "source_statement": "Let $L_0=2$, $L_1=1$ and $L_{i+2}=L_{i+1}+L_i$. Write a positive integer $n$ as a sum of Lucas numbers by repeatedly subtracting the largest Lucas number at most the remainder. Its word $w(n)$ has a one in each chosen position $i$, counted from zero at the right, and zeros elsewhere, with no leading zeros. Thus $w(1)=10$ and $w(2)=1$.\n\nIf $w(n)$ ends in zero and deleting that last zero gives the greedy word $w(m)$ of a positive integer $m$, put $F(n)=m$. In every other case put $F(n)=2n$.\n\nLet $F^j$ denote $j$ iterations of $F$, with $F^0(x)=x$. Verify the exact periods of the two long cycles.\n\nThe least positive $j$ with $F^j(23)=23$ is $132$.\n\nThe least positive $j$ with $F^j(70)=70$ is $122$."
+    },
+    "dependencies": "Natural numbers, the Lucas recurrence, finite lists, greatest index search, iteration and order.",
+    "domains": "The word uses Lucas weights. A final zero may be removed only when the shortened word is itself the greedy representation of its value.",
+    "nonvacuity": "Both inputs are positive. Step zero would give equality for every start and is excluded.",
+    "preparer": "site-publication-a99a54f451ca7c48684aa35eb719203fba7bdc08",
+    "reviewer": "site-review-PSYpEmfYouUY-9EI9MSz3oVqTVUINJ8aAr716v3-U2I",
+    "source_sha256": "5c03dc4f101dff5f789b4feacdc1dba206c9e5de03195bd3e7d443c2be3d9820",
+    "target_digest": "08be45f9625c4a8aca1309c27ce6c10084049ef694380bd1b162ffef67d20231"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Geoffrey Caveney"
+    ],
+    "locator": "OEIS A399721 revision six, line six, named periodic orbits A399307 and A399308",
+    "path": "README.md",
+    "prior_credit": "Geoffrey Caveney names both cycles in OEIS A399721 and gives the periods and full orbit tables in A399307 and A399308. The greedy convention is Casey Mongoven’s A130310.",
+    "revision": "a99a54f451ca7c48684aa35eb719203fba7bdc08",
+    "sha256": "5c03dc4f101dff5f789b4feacdc1dba206c9e5de03195bd3e7d443c2be3d9820"
+  },
+  "source_digest": "5c03dc4f101dff5f789b4feacdc1dba206c9e5de03195bd3e7d443c2be3d9820",
+  "sources": {
+    "README.md": {
+      "sha256": "5c03dc4f101dff5f789b4feacdc1dba206c9e5de03195bd3e7d443c2be3d9820"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Find\nimport Mathlib.Logic.Function.Iterate\n\ndef caveneyLucas (i : ℕ) : ℕ :=\n  ((fun v : ℕ × ℕ => (v.2, v.1 + v.2))^[i] (2, 1)).1\n\ndef caveneyGreedy : ℕ → ℕ → List ℕ\n  | 0, _ => []\n  | _ + 1, 0 => []\n  | _ + 1, 1 => [1]\n  | _ + 1, 2 => [0]\n  | fuel + 1, m + 3 =>\n    let x := m + 3\n    let i := Nat.findGreatest (fun j => caveneyLucas j ≤ x) x\n    i :: caveneyGreedy fuel (x - caveneyLucas i)\n\ndef caveneyDigits (x : ℕ) : List ℕ := caveneyGreedy x x\n\ndef caveneyShift (x : ℕ) : Option ℕ :=\n  let digits := caveneyDigits x\n  if 0 ∈ digits then none\n  else\n    let moved := digits.map (fun j => j - 1)\n    let y := (moved.map caveneyLucas).sum\n    if caveneyDigits y = moved then some y else none\n\ndef caveneyStep (x : ℕ) : ℕ := (caveneyShift x).getD (2 * x)\n\ndef caveneyFirstReturn (x p : ℕ) : Prop :=\n  0 < p ∧ caveneyStep^[p] x = x ∧\n  ∀ j : ℕ, 0 < j → j < p → caveneyStep^[j] x ≠ x\n\ndef wishpool_target_prop : Prop :=\n  caveneyFirstReturn 23 132 ∧ caveneyFirstReturn 70 122\n",
+    "state": "preparing",
+    "target_digest": "08be45f9625c4a8aca1309c27ce6c10084049ef694380bd1b162ffef67d20231"
+  },
+  "target_id": "proposition"
+}

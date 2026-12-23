@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "08be45f9625c4a8aca1309c27ce6c10084049ef694380bd1b162ffef67d20231",
-      "source": {
-        "revision": "a99a54f451ca7c48684aa35eb719203fba7bdc08",
-        "path": "README.md",
-        "sha256": "5c03dc4f101dff5f789b4feacdc1dba206c9e5de03195bd3e7d443c2be3d9820",
-        "authors": [
-          "Geoffrey Caveney"
-        ],
-        "locator": "OEIS A399721 revision six, line six, named periodic orbits A399307 and A399308",
-        "prior_credit": "Geoffrey Caveney names both cycles in OEIS A399721 and gives the periods and full orbit tables in A399307 and A399308. The greedy convention is Casey Mongoven’s A130310."
-      },
       "reading": {
         "en": {
           "statement": "Let $L_0=2$, $L_1=1$ and $L_{i+2}=L_{i+1}+L_i$. Write a positive integer $n$ as a sum of Lucas numbers by repeatedly subtracting the largest Lucas number at most the remainder. Its word $w(n)$ has a one in each chosen position $i$, counted from zero at the right, and zeros elsewhere, with no leading zeros. Thus $w(1)=10$ and $w(2)=1$.\n\nIf $w(n)$ ends in zero and deleting that last zero gives the greedy word $w(m)$ of a positive integer $m$, put $F(n)=m$. In every other case put $F(n)=2n$.\n\nLet $F^j$ denote $j$ iterations of $F$, with $F^0(x)=x$. Verify the exact periods of the two long cycles.\n\nThe least positive $j$ with $F^j(23)=23$ is $132$.\n\nThe least positive $j$ with $F^j(70)=70$ is $122$.",
@@ -35,7 +23,43 @@
           "title": "卢卡斯–科拉兹映射下二十三和七十的首次返回时间",
           "value": "两次首次返回确定了两个指定起点所在循环的周期。从其他数出发能否到达这些循环，另有两道猜想。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The two inputs are fixed. The step count must be positive. The final equality and every strict intermediate inequality are required in each case.",
+        "correspondence": {
+          "conclusion": "The least positive return times are 132 for 23 and 122 for 70.",
+          "correspondence": "The positive weights increase from index two onward. Remainders one and two are handled directly. For a remainder x of at least three no index larger than x can qualify, since the Lucas weight at index j is at least j for positive j by the recurrence. At most n positive subtractions are needed. Occupied indices are stored from largest to smallest. Index zero forbids deletion. Otherwise the shifted list is compared with the greedy indices of its value. The first return predicate requires equality after the specified number of steps and excludes every earlier positive step. The two predicates are required together.",
+          "definitions": "The word uses Lucas weights. A final zero may be removed only when the shortened word is itself the greedy representation of its value.",
+          "hypotheses": "Use the specified map at the two given positive starting values.",
+          "reviewer": "site-review-PSYpEmfYouUY-9EI9MSz3oVqTVUINJ8aAr716v3-U2I",
+          "scope": "The two inputs are fixed. The step count must be positive. The final equality and every strict intermediate inequality are required in each case.",
+          "source_statement": "Let $L_0=2$, $L_1=1$ and $L_{i+2}=L_{i+1}+L_i$. Write a positive integer $n$ as a sum of Lucas numbers by repeatedly subtracting the largest Lucas number at most the remainder. Its word $w(n)$ has a one in each chosen position $i$, counted from zero at the right, and zeros elsewhere, with no leading zeros. Thus $w(1)=10$ and $w(2)=1$.\n\nIf $w(n)$ ends in zero and deleting that last zero gives the greedy word $w(m)$ of a positive integer $m$, put $F(n)=m$. In every other case put $F(n)=2n$.\n\nLet $F^j$ denote $j$ iterations of $F$, with $F^0(x)=x$. Verify the exact periods of the two long cycles.\n\nThe least positive $j$ with $F^j(23)=23$ is $132$.\n\nThe least positive $j$ with $F^j(70)=70$ is $122$."
+        },
+        "dependencies": "Natural numbers, the Lucas recurrence, finite lists, greatest index search, iteration and order.",
+        "domains": "The word uses Lucas weights. A final zero may be removed only when the shortened word is itself the greedy representation of its value.",
+        "evidence": {
+          "audit_sha256": "c90f2a5c6842afda8972377dbc1a556e295c2262739c9903d103eb7af4b8c634",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c55129d1bb2e58d49e056c4943bebdcae5189f680a36800ec70d49a59700020e"
+        },
+        "nonvacuity": "Both inputs are positive. Step zero would give equality for every start and is excluded.",
+        "preparer": "site-publication-a99a54f451ca7c48684aa35eb719203fba7bdc08",
+        "reviewer": "site-review-PSYpEmfYouUY-9EI9MSz3oVqTVUINJ8aAr716v3-U2I",
+        "source_sha256": "5c03dc4f101dff5f789b4feacdc1dba206c9e5de03195bd3e7d443c2be3d9820",
+        "target_digest": "08be45f9625c4a8aca1309c27ce6c10084049ef694380bd1b162ffef67d20231"
+      },
+      "source": {
+        "authors": [
+          "Geoffrey Caveney"
+        ],
+        "locator": "OEIS A399721 revision six, line six, named periodic orbits A399307 and A399308",
+        "path": "README.md",
+        "prior_credit": "Geoffrey Caveney names both cycles in OEIS A399721 and gives the periods and full orbit tables in A399307 and A399308. The greedy convention is Casey Mongoven’s A130310.",
+        "revision": "a99a54f451ca7c48684aa35eb719203fba7bdc08",
+        "sha256": "5c03dc4f101dff5f789b4feacdc1dba206c9e5de03195bd3e7d443c2be3d9820"
+      },
+      "state": "ready",
+      "target_digest": "08be45f9625c4a8aca1309c27ce6c10084049ef694380bd1b162ffef67d20231"
     }
   }
 }
